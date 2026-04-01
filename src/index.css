@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Outfit', 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: #1a1a1a;
+  background-color: #fdfbf7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f9f5ed;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5dbc5;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9dbf9d;
+}
+
+/* Selection colour */
+::selection {
+  background-color: #2d5a27;
+  color: white;
+}
+
+@layer base {
+  body {
+    @apply bg-earth-50 text-forest-950;
+  }
+}
+
+@layer components {
+  /* ─── Buttons ──────────────────────────── */
+  .btn-primary {
+    @apply px-6 py-3 bg-forest-700 text-white rounded-xl font-semibold 
+           hover:bg-forest-600 transition-all duration-300 
+           shadow-lg shadow-forest-700/20 hover:shadow-xl hover:shadow-forest-700/30
+           active:scale-[0.97] hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-white border-2 border-forest-700 text-forest-700 rounded-xl font-semibold 
+           hover:bg-forest-50 transition-all duration-300 
+           active:scale-[0.97] hover:-translate-y-0.5;
+  }
+
+  /* ─── Glass Navbar ─────────────────────── */
+  .glass-nav {
+    @apply sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-forest-100/60;
+  }
+
+  /* ─── Premium Card System ──────────────── */
+  .card-hover {
+    @apply hover:-translate-y-2 transition-all duration-500 ease-out
+           border border-forest-50/80 bg-white rounded-2xl
+           shadow-[0_1px_3px_rgba(0,0,0,.04),0_4px_12px_rgba(0,0,0,.03)]
+           hover:shadow-[0_8px_30px_rgba(0,0,0,.08),0_2px_8px_rgba(0,0,0,.04)];
+  }
+
+  /* ─── Shimmer Loading ──────────────────── */
+  .shimmer-effect {
+    @apply bg-gradient-to-r from-gray-200 via-gray-100 to-gray-200 bg-[length:200%_100%] animate-shimmer;
+  }
+
+  /* ─── Section Typography ───────────────── */
+  .section-title {
+    @apply text-3xl lg:text-4xl font-extrabold text-forest-950 mb-4 tracking-tight;
+  }
+  .section-subtitle {
+    @apply text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed;
+  }
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: linear-gradient(135deg, #2d5a27 0%, #c05e3d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 90, 39, 0.25); }
+  50% { box-shadow: 0 0 0 12px rgba(45, 90, 39, 0); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
